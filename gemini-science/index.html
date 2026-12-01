@@ -101,9 +101,33 @@ footer{padding:28px max(5vw,16px);color:var(--sub);font-size:14px}
 @media(max-width:600px){.top{position:static}.cards.two{grid-template-columns:1fr}.cards.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:1fr}.bar{height:auto;flex-wrap:wrap}.seg{flex:1 1 45%!important;min-height:52px}
 table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--sub);font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#cover{display:none;position:fixed;inset:0;z-index:1000;cursor:pointer;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding:6vh 7vw;flex-direction:column;justify-content:center}
+.cover-on #cover{display:flex}.cover-on{overflow:hidden}
+#cover .ck{word-break:keep-all;font-size:clamp(16px,1.9vw,26px);color:var(--sub);margin:0 0 2vh}
+#cover h1{font-size:clamp(34px,5.2vw,80px);line-height:1.15;margin:0 0 5vh;word-break:keep-all}
+#cover .who{font-size:clamp(18px,2.2vw,30px);margin:0;font-weight:600}
+#cover .go{position:absolute;right:6vw;bottom:6vh;display:flex;align-items:center;gap:20px;text-align:right}
+#cover .go img{width:clamp(110px,13vw,190px);height:auto;background:#fff;padding:6px;border-radius:8px}
+#cover .go b{display:block;font-size:clamp(18px,2.3vw,32px);color:var(--blue)}
+#cover .go span{font-size:clamp(13px,1.2vw,17px);color:var(--sub)}
+@media (max-width:700px){#cover .go{position:static;margin-top:6vh;justify-content:flex-start;text-align:left}}
 </style>
 </head>
 <body>
+<div id="cover" role="dialog" aria-label="표지 (누르면 닫힘)">
+ <p class="ck">인공지능을 활용한 수업과 업무 · 고등학교 과학 교사 연수</p>
+ <h1>Gemini로 과학 수업·평가·업무<br>바로 해 보기</h1>
+ <p class="who">광주여고 교사 이충교</p>
+ <div class="go"><div><b>ichoongs.github.io/jdsc</b><span>노트북은 주소 입력, 휴대폰은 QR</span></div><img src="files/qr_jdsc.png" alt="연수 페이지 QR"></div>
+</div>
+<script>
+(function(){var q=location.search;if(!/[?&](cover|표지)(=|&|$)/.test(decodeURIComponent(q)))return;
+document.documentElement.classList.add('cover-on');
+function off(e){if(e&&e.type==='keydown'&&['Shift','Control','Alt','Meta','F11'].indexOf(e.key)>=0)return;
+document.documentElement.classList.remove('cover-on');removeEventListener('keydown',off);document.getElementById('cover').removeEventListener('click',off);
+history.replaceState(null,'',location.pathname+location.hash);}
+addEventListener('keydown',off);addEventListener('DOMContentLoaded',function(){document.getElementById('cover').addEventListener('click',off)});})();
+</script>
 
 <header class="band">
  <div class="wrap">
@@ -267,8 +291,9 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 - 교실 TV·전자칠판의 16:9 가로 화면에 맞춰 한 장이 화면에 꽉 차게, 스크롤 없이.
 - ◀ ▶ 단추와 방향키로 넘기기, 전체 화면 버튼. 글자는 뒷자리에서도 보이게 크게.
 만들기 전에 어떤 질문으로 열지 후보 3개를 먼저 보여 주고, 내가 고르면 만들어 줘.</pre></div>
-  <div class="pb fix"><div class="ph"><span>1-2 시연</span><button class="cp">복사</button></div><pre>3번째 장에 같은 높이에서 공 A는 떨어뜨리고 공 B는 수평으로 던지는 시뮬레이터를 작동하는 그대로 넣어 줘.
-- 3번째 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
+  <div class="pb fix"><div class="ph"><span>1-2 시연</span><button class="cp">복사</button></div><pre>같은 높이에서 공 A는 떨어뜨리고 공 B는 수평으로 던지는 시뮬레이터를 작동하는 그대로 슬라이드에 넣어 줘.
+- 넣을 자리는 질문 흐름에서 학생이 직접 조작해 확인하기 가장 알맞은 곳으로 정해 줘. 기존 장에 넣어도 되고 새 장을 끼워도 돼. 몇 번째 장에 넣었는지 알려 줘.
+- 그 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
 - 중력 가속도 9.8 m/s², 공기 저항 무시
 - 슬라이더: 처음 높이(5~50 m), 공 B의 수평 속력(0~20 m/s) / 재생·일시정지·처음으로 버튼
 - 0.1초마다 두 공의 위치를 잔상 점으로 남겨 높이가 항상 같다는 것을 비교할 수 있게
@@ -293,8 +318,9 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 - 교실 TV·전자칠판의 16:9 가로 화면에 맞춰 한 장이 화면에 꽉 차게, 스크롤 없이.
 - ◀ ▶ 단추와 방향키로 넘기기, 전체 화면 버튼. 글자는 뒷자리에서도 보이게 크게.
 만들기 전에 어떤 질문으로 열지 후보 3개를 먼저 보여 주고, 내가 고르면 만들어 줘.</pre></div>
-  <div class="pb fix"><div class="ph"><span>1-2 · 3번째 장에 시뮬레이터 넣기</span><button class="cp">복사</button></div><pre>3번째 장에 이중 슬릿 빛의 간섭 시뮬레이터를 작동하는 그대로 넣어 줘.
-- 3번째 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
+  <div class="pb fix"><div class="ph"><span>1-2 · 알맞은 장에 시뮬레이터 넣기</span><button class="cp">복사</button></div><pre>이중 슬릿 빛의 간섭 시뮬레이터를 작동하는 그대로 슬라이드에 넣어 줘.
+- 넣을 자리는 질문 흐름에서 학생이 직접 조작해 확인하기 가장 알맞은 곳으로 정해 줘. 기존 장에 넣어도 되고 새 장을 끼워도 돼. 몇 번째 장에 넣었는지 알려 줘.
+- 그 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
 - 슬라이더: 빛의 파장(400~700 nm, 파장에 맞는 색으로 표시), 슬릿 간격(0.1~1.0 mm), 슬릿과 스크린 사이 거리(0.5~3.0 m)
 - 스크린의 밝고 어두운 간섭무늬와 그 아래 빛의 세기 그래프, 밝은 무늬 사이 간격(mm)을 숫자로 보여 줘. 간격 = (스크린 거리 × 파장) ÷ (슬릿 간격)
 - 단일 슬릿 회절에 의한 밝기 감소는 넣지 말고, 두 빛의 간섭만 표현해 줘.
@@ -327,8 +353,9 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 - ◀ ▶ 단추와 방향키로 넘기기, 전체 화면 버튼. 글자는 뒷자리에서도 보이게 크게.
 - 강산과 강염기의 반응만 다루고, pH 적정 곡선은 넣지 마.
 만들기 전에 어떤 질문으로 열지 후보 3개를 먼저 보여 주고, 내가 고르면 만들어 줘.</pre></div>
-  <div class="pb fix"><div class="ph"><span>1-2 · 3번째 장에 시뮬레이터 넣기</span><button class="cp">복사</button></div><pre>3번째 장에 묽은 염산(HCl)에 수산화 나트륨(NaOH) 수용액을 한 방울씩 넣는 시뮬레이터를 작동하는 그대로 넣어 줘.
-- 3번째 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
+  <div class="pb fix"><div class="ph"><span>1-2 · 알맞은 장에 시뮬레이터 넣기</span><button class="cp">복사</button></div><pre>묽은 염산(HCl)에 수산화 나트륨(NaOH) 수용액을 한 방울씩 넣는 시뮬레이터를 작동하는 그대로 슬라이드에 넣어 줘.
+- 넣을 자리는 질문 흐름에서 학생이 직접 조작해 확인하기 가장 알맞은 곳으로 정해 줘. 기존 장에 넣어도 되고 새 장을 끼워도 돼. 몇 번째 장에 넣었는지 알려 줘.
+- 그 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
 - 왼쪽: 비커 속 입자 모형. H⁺, Cl⁻, Na⁺, OH⁻를 색이 다른 동그라미로, H⁺와 OH⁻가 만나면 물 분자로 바뀌게
 - 오른쪽: 넣은 부피에 따른 이온 수 그래프(H⁺, Cl⁻, Na⁺, OH⁻, 전체 이온 수), 중화점에 세로 점선
 - 슬라이더: 처음 HCl의 양(이온 4~12개 수준), 한 방울에 든 NaOH 입자 수
@@ -361,8 +388,9 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 - 교실 TV·전자칠판의 16:9 가로 화면에 맞춰 한 장이 화면에 꽉 차게, 스크롤 없이.
 - ◀ ▶ 단추와 방향키로 넘기기, 전체 화면 버튼. 글자는 뒷자리에서도 보이게 크게.
 만들기 전에 어떤 질문으로 열지 후보 3개를 먼저 보여 주고, 내가 고르면 만들어 줘.</pre></div>
-  <div class="pb fix"><div class="ph"><span>1-2 · 3번째 장에 시뮬레이터 넣기</span><button class="cp">복사</button></div><pre>3번째 장에 뉴런의 흥분 전도 시뮬레이터를 작동하는 그대로 넣어 줘.
-- 3번째 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
+  <div class="pb fix"><div class="ph"><span>1-2 · 알맞은 장에 시뮬레이터 넣기</span><button class="cp">복사</button></div><pre>뉴런의 흥분 전도 시뮬레이터를 작동하는 그대로 슬라이드에 넣어 줘.
+- 넣을 자리는 질문 흐름에서 학생이 직접 조작해 확인하기 가장 알맞은 곳으로 정해 줘. 기존 장에 넣어도 되고 새 장을 끼워도 돼. 몇 번째 장에 넣었는지 알려 줘.
+- 그 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
 - 위: 축삭돌기 모식도, '자극' 버튼을 누르면 흥분이 축삭을 따라 이동
 - 아래: 한 지점의 막전위 그래프(시간 ms, 막전위 mV). 휴지 전위 -70 mV, 최고 약 +35 mV
 - 탈분극 때 Na⁺ 통로가 열려 Na⁺가 안으로, 재분극 때 K⁺ 통로가 열려 K⁺가 밖으로 확산되는 모습을 막 단면 그림으로
@@ -395,8 +423,9 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 - 교실 TV·전자칠판의 16:9 가로 화면에 맞춰 한 장이 화면에 꽉 차게, 스크롤 없이.
 - ◀ ▶ 단추와 방향키로 넘기기, 전체 화면 버튼. 글자는 뒷자리에서도 보이게 크게.
 만들기 전에 어떤 질문으로 열지 후보 3개를 먼저 보여 주고, 내가 고르면 만들어 줘.</pre></div>
-  <div class="pb fix"><div class="ph"><span>1-2 · 3번째 장에 시뮬레이터 넣기</span><button class="cp">복사</button></div><pre>3번째 장에 H-R도 위 별의 진화 경로 시뮬레이터를 작동하는 그대로 넣어 줘.
-- 3번째 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
+  <div class="pb fix"><div class="ph"><span>1-2 · 알맞은 장에 시뮬레이터 넣기</span><button class="cp">복사</button></div><pre>H-R도 위 별의 진화 경로 시뮬레이터를 작동하는 그대로 슬라이드에 넣어 줘.
+- 넣을 자리는 질문 흐름에서 학생이 직접 조작해 확인하기 가장 알맞은 곳으로 정해 줘. 기존 장에 넣어도 되고 새 장을 끼워도 돼. 몇 번째 장에 넣었는지 알려 줘.
+- 그 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
 - 가로축 표면 온도(왼쪽이 고온, 로그 눈금), 세로축 광도(태양 = 1, 로그 눈금), 영년 주계열선과 태양 위치 표시
 - 질량 선택 버튼: 0.5, 1, 5, 15 태양질량
 - '재생'을 누르면 전주계열 → 주계열 → 후주계열 → 마지막 단계로 이동하는 경로를 선으로 그리고, 지금 단계 이름을 옆에 표시
@@ -417,7 +446,7 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 - 경로는 교과서 수준의 개략적인 모양으로 그리고, 정밀한 수치 모형이 아니라는 점을 '선생님용 설명' 칸에 적어 줘.
 - 한국어 화면.</pre></div></details>
  </div>
- <p class="small muted">시뮬레이터를 넣었더니 슬라이드가 깨지면, 탭 아래 '시뮬레이터만 따로 만들기'로 따로 만든 뒤 3번째 장에는 링크 단추만 넣어 달라고 하세요. 화면이 잘리거나 너무 작으면 '16:9 비율은 그대로 두고, 그래프는 크게 왼쪽에, 조작 단추는 오른쪽에 모아 줘'처럼 배치만 말로 고칩니다. 수업에 쓰기 전에는 '선생님용 설명' 칸의 식과 숫자를 한 번 확인하고, 슬라이드 속 설명 말투는 내 학생에게 맞게 고쳐 씁니다.</p>
+ <p class="small muted">시뮬레이터를 넣었더니 슬라이드가 깨지면, 탭 아래 '시뮬레이터만 따로 만들기'로 따로 만든 뒤 슬라이드에는 링크 단추만 넣어 달라고 하세요. 화면이 잘리거나 너무 작으면 '16:9 비율은 그대로 두고, 그래프는 크게 왼쪽에, 조작 단추는 오른쪽에 모아 줘'처럼 배치만 말로 고칩니다. 수업에 쓰기 전에는 '선생님용 설명' 칸의 식과 숫자를 한 번 확인하고, 슬라이드 속 설명 말투는 내 학생에게 맞게 고쳐 씁니다.</p>
  <details><summary>더 해 보기 · 내 차시로 바꿔 만들기 (선택)</summary>
  <p>위 프롬프트의 구조는 그대로 두고, 다음 주에 가르칠 차시로 바꿔 봅니다. <b>구조는 두고 내 것으로 바꾸기</b>입니다.</p>
  <div class="pb"><div class="ph"><span>1-1 · 빈칸 채우기 템플릿</span><button class="cp">복사</button></div><pre>고등학교 [과목] '[단원/차시]' 수업을 여는 도입 슬라이드를 하나의 웹 화면으로 만들어 줘.
@@ -428,12 +457,13 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 - ◀ ▶ 단추와 방향키로 넘기기, 전체 화면 버튼. 글자는 뒷자리에서도 보이게 크게.
 만들기 전에 어떤 질문으로 열지 후보 3개를 먼저 보여 주고, 내가 고르면 만들어 줘.</pre></div>
 
- <div class="pb fix"><div class="ph"><span>1-2 · 빈칸 채우기 템플릿</span><button class="cp">복사</button></div><pre>3번째 장에 [현상]을 학생이 직접 바꿔 볼 수 있는 시뮬레이터를 작동하는 그대로 넣어 줘.
-- 3번째 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
+ <div class="pb fix"><div class="ph"><span>1-2 · 빈칸 채우기 템플릿</span><button class="cp">복사</button></div><pre>[현상]을 학생이 직접 바꿔 볼 수 있는 시뮬레이터를 작동하는 그대로 슬라이드에 넣어 줘.
+- 넣을 자리는 질문 흐름에서 학생이 직접 조작해 확인하기 가장 알맞은 곳으로 정해 줘. 기존 장에 넣어도 되고 새 장을 끼워도 돼. 몇 번째 장에 넣었는지 알려 줘.
+- 그 장의 16:9 화면 안에서 스크롤 없이 보이게 넣되, 그래프와 조작부 배치는 시뮬레이터에 가장 잘 맞게 정해 줘.
 - 슬라이더: [바꿀 값과 범위]
 - 화면에 [보여 줄 결과]를 그림과 숫자로 보여 줘.
 - 계산에 쓴 식과 단순화한 가정은 '선생님용 설명' 칸에 적어 줘.</pre></div>
- <p class="note">시뮬레이터는 <b>값이 변하는 현상</b>(속력, 농도, 온도, 시간, 파장…)일 때 잘 만들어집니다. 내 소재가 맞지 않으면 3번째 장을 '예측하고 누르면 정답이 보이는 퀴즈'로 바꿔 달라고 하세요. </p>
+ <p class="note">시뮬레이터는 <b>값이 변하는 현상</b>(속력, 농도, 온도, 시간, 파장…)일 때 잘 만들어집니다. 내 소재가 맞지 않으면 시뮬레이터 대신 '예측하고 누르면 정답이 보이는 퀴즈' 장을 넣어 달라고 하세요. </p>
  </details>
 
 
